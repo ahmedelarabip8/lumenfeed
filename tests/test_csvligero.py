@@ -1,0 +1,13 @@
+from csvligero import lee_lineas
+
+
+def test_lee_lineas():
+    assert lee_lineas("a,b\n1,2\n") == [["a", "b"], ["1", "2"]]
+
+
+def test_lee_lineas_salta_las_blancas():
+    assert lee_lineas("a\n\nb\n") == [["a"], ["b"]]
+
+
+def test_lee_lineas_con_otro_separador():
+    assert lee_lineas("a;b\n", sep=";") == [["a", "b"]]
