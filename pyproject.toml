@@ -1,0 +1,11 @@
+[project]
+name = "lumenfeed"
+version = "0.1.0"
+description = "Lee y escribe CSV sencillo sin dependencias"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["csv", "tabla", "importar", "exportar", "datos"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
