@@ -1,3 +1,5 @@
+import pytest
+
 from csvligero import con_cabecera, lee_lineas
 
 
@@ -24,3 +26,8 @@ def test_con_cabecera_sin_filas():
 
 def test_con_cabecera_con_campos_de_menos():
     assert con_cabecera("a,b\n1\n") == [{"a": "1"}]
+
+
+def test_con_cabecera_de_un_texto_vacio():
+    with pytest.raises(ValueError):
+        con_cabecera("   ")
