@@ -5,6 +5,8 @@ def lee_lineas(texto, sep=","):
 
 def con_cabecera(texto, sep=","):
     """Lee el CSV tomando la primera fila como nombres de campo."""
+    if not texto.strip():
+        raise ValueError("el texto no tiene ni cabecera")
     filas = lee_lineas(texto, sep)
     cabecera = filas[0]
     return [dict(zip(cabecera, f)) for f in filas[1:]]
