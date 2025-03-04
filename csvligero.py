@@ -1,3 +1,10 @@
 def lee_lineas(texto, sep=","):
     """Parte el texto en filas de campos, saltando las lineas en blanco."""
     return [linea.split(sep) for linea in texto.splitlines() if linea.strip()]
+
+
+def con_cabecera(texto, sep=","):
+    """Lee el CSV tomando la primera fila como nombres de campo."""
+    filas = lee_lineas(texto, sep)
+    cabecera = filas[0]
+    return [dict(zip(cabecera, f)) for f in filas[1:]]
