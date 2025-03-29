@@ -10,3 +10,8 @@ def con_cabecera(texto, sep=","):
     filas = lee_lineas(texto, sep)
     cabecera = filas[0]
     return [dict(zip(cabecera, f)) for f in filas[1:]]
+
+
+def escribe(filas, sep=","):
+    """Escribe las filas como CSV, una linea por fila."""
+    return "".join(sep.join(str(c) for c in f) + "\n" for f in filas)
