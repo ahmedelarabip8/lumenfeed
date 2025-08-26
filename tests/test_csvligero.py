@@ -1,6 +1,6 @@
 import pytest
 
-from csvligero import con_cabecera, lee_lineas
+from csvligero import con_cabecera, escribe, lee_lineas
 
 
 def test_lee_lineas():
@@ -31,3 +31,12 @@ def test_con_cabecera_con_campos_de_menos():
 def test_con_cabecera_de_un_texto_vacio():
     with pytest.raises(ValueError):
         con_cabecera("   ")
+
+
+def test_escribe():
+    assert escribe([["a", "b"], [1, 2]]) == "a,b\n1,2\n"
+
+
+def test_escribe_deshace_lo_que_lee_lineas_hace():
+    texto = "a,b\n1,2\n"
+    assert escribe(lee_lineas(texto)) == texto
