@@ -1,5 +1,7 @@
 """CSV sencillo, sin comillas y sin dependencias."""
 
+__all__ = ["con_cabecera", "escribe", "lee_lineas"]
+
 
 def lee_lineas(texto, sep=","):
     """Parte el texto en filas de campos, saltando las lineas en blanco."""
