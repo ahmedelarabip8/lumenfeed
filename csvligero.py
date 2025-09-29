@@ -1,14 +1,16 @@
 """CSV sencillo, sin comillas y sin dependencias."""
 
+from __future__ import annotations
+
 __all__ = ["con_cabecera", "escribe", "lee_lineas"]
 
 
-def lee_lineas(texto, sep=","):
+def lee_lineas(texto: str, sep: str = ",") -> list[list[str]]:
     """Parte el texto en filas de campos, saltando las lineas en blanco."""
     return [linea.split(sep) for linea in texto.splitlines() if linea.strip()]
 
 
-def con_cabecera(texto, sep=","):
+def con_cabecera(texto: str, sep: str = ",") -> list[dict]:
     """Lee el CSV tomando la primera fila como nombres de campo."""
     if not texto.strip():
         raise ValueError("el texto no tiene ni cabecera")
@@ -17,6 +19,6 @@ def con_cabecera(texto, sep=","):
     return [dict(zip(cabecera, f)) for f in filas[1:]]
 
 
-def escribe(filas, sep=","):
+def escribe(filas: list, sep: str = ",") -> str:
     """Escribe las filas como CSV, una linea por fila."""
     return "".join(sep.join(str(c) for c in f) + "\n" for f in filas)
