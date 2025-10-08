@@ -1,6 +1,6 @@
 import pytest
 
-from csvligero import con_cabecera, escribe, lee_lineas
+from csvligero import con_cabecera, desde_dicts, escribe, lee_lineas
 
 
 def test_lee_lineas():
@@ -40,3 +40,16 @@ def test_escribe():
 def test_escribe_deshace_lo_que_lee_lineas_hace():
     texto = "a,b\n1,2\n"
     assert escribe(lee_lineas(texto)) == texto
+
+
+def test_desde_dicts_pone_la_cabecera():
+    assert desde_dicts([{"a": 1}]) == "a\n1\n"
+
+
+def test_desde_dicts_respeta_el_orden_pedido():
+    salida = desde_dicts([{"a": 1, "b": 2}], claves=["b", "a"])
+    assert salida.splitlines()[0] == "b,a"
+
+
+def test_desde_dicts_deja_el_hueco_vacio():
+    assert desde_dicts([{"a": 1}], claves=["a", "b"]) == "a,b\n1,\n"
