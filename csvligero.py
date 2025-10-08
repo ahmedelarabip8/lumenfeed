@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["con_cabecera", "escribe", "lee_lineas"]
+__all__ = ["con_cabecera", "desde_dicts", "escribe", "lee_lineas"]
 
 
 def lee_lineas(texto: str, sep: str = ",") -> list[list[str]]:
@@ -22,3 +22,11 @@ def con_cabecera(texto: str, sep: str = ",") -> list[dict]:
 def escribe(filas: list, sep: str = ",") -> str:
     """Escribe las filas como CSV, una linea por fila."""
     return "".join(sep.join(str(c) for c in f) + "\n" for f in filas)
+
+
+def desde_dicts(registros, claves=None, sep=","):
+    """Escribe una lista de diccionarios poniendo la cabecera delante."""
+    if claves is None:
+        claves = list(registros[0])
+    filas = [claves] + [[r.get(c, "") for c in claves] for r in registros]
+    return escribe(filas, sep)
