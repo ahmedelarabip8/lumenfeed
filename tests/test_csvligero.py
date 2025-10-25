@@ -53,3 +53,8 @@ def test_desde_dicts_respeta_el_orden_pedido():
 
 def test_desde_dicts_deja_el_hueco_vacio():
     assert desde_dicts([{"a": 1}], claves=["a", "b"]) == "a,b\n1,\n"
+
+
+def test_desde_dicts_sin_registros():
+    with pytest.raises(ValueError):
+        desde_dicts([])
