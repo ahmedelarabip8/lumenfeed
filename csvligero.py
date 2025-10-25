@@ -26,6 +26,8 @@ def escribe(filas: list, sep: str = ",") -> str:
 
 def desde_dicts(registros, claves=None, sep=","):
     """Escribe una lista de diccionarios poniendo la cabecera delante."""
+    if not registros:
+        raise ValueError("registros no puede estar vacio")
     if claves is None:
         claves = list(registros[0])
     filas = [claves] + [[r.get(c, "") for c in claves] for r in registros]
