@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["con_cabecera", "desde_dicts", "escribe", "lee_lineas"]
+__all__ = ["con_cabecera", "desde_dicts", "escribe", "lee_lineas", "numeros"]
 
 
 def lee_lineas(texto: str, sep: str = ",") -> list[list[str]]:
@@ -32,3 +32,13 @@ def desde_dicts(registros, claves=None, sep=","):
         claves = list(registros[0])
     filas = [claves] + [[r.get(c, "") for c in claves] for r in registros]
     return escribe(filas, sep)
+
+
+def numeros(registros, clave):
+    """Los valores de una columna como float, saltando los vacios."""
+    salida = []
+    for r in registros:
+        bruto = str(r.get(clave, "")).strip()
+        if bruto:
+            salida.append(float(bruto))
+    return salida
