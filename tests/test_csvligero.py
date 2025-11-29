@@ -1,6 +1,6 @@
 import pytest
 
-from csvligero import con_cabecera, desde_dicts, escribe, lee_lineas
+from csvligero import con_cabecera, desde_dicts, escribe, lee_lineas, numeros
 
 
 def test_lee_lineas():
@@ -58,3 +58,11 @@ def test_desde_dicts_deja_el_hueco_vacio():
 def test_desde_dicts_sin_registros():
     with pytest.raises(ValueError):
         desde_dicts([])
+
+
+def test_numeros_convierte_la_columna():
+    assert numeros([{"n": "1.5"}, {"n": "2"}], "n") == [1.5, 2.0]
+
+
+def test_numeros_salta_los_huecos():
+    assert numeros([{"n": ""}, {"n": "3"}], "n") == [3.0]
