@@ -1,6 +1,7 @@
 import pytest
 
-from csvligero import con_cabecera, desde_dicts, escribe, lee_lineas, numeros
+from csvligero import (con_cabecera, desde_dicts, escribe, lee_lineas,
+                       numeros, problemas)
 
 
 def test_lee_lineas():
@@ -66,3 +67,15 @@ def test_numeros_convierte_la_columna():
 
 def test_numeros_salta_los_huecos():
     assert numeros([{"n": ""}, {"n": "3"}], "n") == [3.0]
+
+
+def test_problemas_encuentra_el_separador_metido():
+    assert problemas([["a", "b,c"]]) == [(0, 1)]
+
+
+def test_problemas_no_avisa_de_lo_que_esta_bien():
+    assert problemas([["a", "b"]]) == []
+
+
+def test_problemas_tambien_ve_los_saltos_de_linea():
+    assert problemas([["a\nb"]]) == [(0, 0)]
