@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-__all__ = ["con_cabecera", "desde_dicts", "escribe", "lee_lineas", "numeros"]
+__all__ = ["con_cabecera", "desde_dicts", "escribe", "lee_lineas", "numeros",
+           "problemas"]
 
 
 def lee_lineas(texto: str, sep: str = ",") -> list[list[str]]:
@@ -42,3 +43,13 @@ def numeros(registros, clave):
         if bruto:
             salida.append(float(bruto))
     return salida
+
+
+def problemas(filas, sep=","):
+    """Las posiciones de los campos que llevan el separador dentro."""
+    malos = []
+    for i, f in enumerate(filas):
+        for j, c in enumerate(f):
+            if sep in str(c) or "\n" in str(c):
+                malos.append((i, j))
+    return malos
