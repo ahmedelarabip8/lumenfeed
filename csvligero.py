@@ -25,7 +25,8 @@ def escribe(filas: list, sep: str = ",") -> str:
     return "".join(sep.join(str(c) for c in f) + "\n" for f in filas)
 
 
-def desde_dicts(registros, claves=None, sep=","):
+def desde_dicts(registros: list, claves: list | None = None,
+                sep: str = ",") -> str:
     """Escribe una lista de diccionarios poniendo la cabecera delante."""
     if not registros:
         raise ValueError("registros no puede estar vacio")
@@ -35,7 +36,7 @@ def desde_dicts(registros, claves=None, sep=","):
     return escribe(filas, sep)
 
 
-def numeros(registros, clave):
+def numeros(registros: list, clave: str) -> list[float]:
     """Los valores de una columna como float, saltando los vacios."""
     salida = []
     for r in registros:
@@ -45,7 +46,7 @@ def numeros(registros, clave):
     return salida
 
 
-def problemas(filas, sep=","):
+def problemas(filas: list, sep: str = ",") -> list[tuple]:
     """Las posiciones de los campos que llevan el separador dentro."""
     malos = []
     for i, f in enumerate(filas):
