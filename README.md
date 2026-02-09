@@ -17,3 +17,14 @@ csvligero.py  modulo principal
 tests/        tests con pytest
 docs/         notas de diseno
 ```
+
+## API
+
+| funcion | que devuelve |
+| --- | --- |
+| `lee_lineas(texto, sep)` | las filas del CSV como listas de campos |
+| `con_cabecera(texto, sep)` | las filas como diccionarios, usando la primera fila |
+| `escribe(filas, sep)` | el texto CSV de una lista de filas |
+| `desde_dicts(registros, claves, sep)` | el CSV de una lista de diccionarios, con su cabecera |
+| `numeros(registros, clave)` | los valores de una columna como float |
+| `problemas(filas, sep)` | las posiciones de los campos que llevan el separador dentro |
