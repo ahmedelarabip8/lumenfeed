@@ -28,3 +28,11 @@ docs/         notas de diseno
 | `desde_dicts(registros, claves, sep)` | el CSV de una lista de diccionarios, con su cabecera |
 | `numeros(registros, clave)` | los valores de una columna como float |
 | `problemas(filas, sep)` | las posiciones de los campos que llevan el separador dentro |
+
+## Medir
+
+El banco de pruebas vive en `bench/` y se lanza como modulo, siempre desde la raiz del repo:
+
+```
+python -m bench.medir
+```
