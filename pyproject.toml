@@ -1,6 +1,6 @@
 [project]
 name = "lumenfeed"
-version = "0.2.0"
+version = "0.3.0"
 description = "Lee y escribe CSV sencillo sin dependencias"
 requires-python = ">=3.9"
 license = { text = "MIT" }
