@@ -1,5 +1,7 @@
 # lumenfeed
 
+![tests](https://github.com/ahmedelarabip8/lumenfeed/actions/workflows/tests.yml/badge.svg)
+
 Lee y escribe CSV sencillo sin dependencias.
 
 ## Uso
